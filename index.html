@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minh Hiếu King Stars – Chuyên Cơ & Phụ Kiện Billiard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+  <div class="logo">Minh Hiếu <span>King Stars</span></div>
+  <ul class="nav-links">
+    <li><a href="#products">Sản Phẩm</a></li>
+    <li><a href="#features">Dịch Vụ</a></li>
+    <li><a href="#footer">Liên Hệ</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="cart-btn" onclick="openCart()">
+      🛒 Giỏ hàng
+      <div class="cart-count" id="cartCount">0</div>
+    </button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-badge">⭐ Uy tín số 1 Việt Nam</span>
+    <h1>Thiên Đường<br><em>Billiard</em><br>Chuyên Nghiệp</h1>
+    <p>Cơ bida cao cấp, phụ kiện chính hãng, bàn billiard tiêu chuẩn quốc tế. Phục vụ cả người mới và tay cơ chuyên nghiệp.</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">🎱 Xem Sản Phẩm</a>
+      <button class="btn-outline" onclick="document.getElementById('footer').scrollIntoView({behavior:'smooth'})">📞 Tư Vấn Ngay</button>
+    </div>
+  </div>
+  <div class="hero-balls">🎱</div>
+</section>
+
+<div class="search-section" id="products">
+  <div class="search-box">
+    <span>🔍</span>
+    <input type="text" id="searchInput" placeholder="Tìm cơ bida, bi, bàn bida..." oninput="filterProducts()">
+  </div>
+  <div class="filter-tabs">
+    <button class="filter-tab active" onclick="setFilter('all', this)">Tất Cả</button>
+    <button class="filter-tab" onclick="setFilter('co', this)">🎯 Cây Cơ</button>
+    <button class="filter-tab" onclick="setFilter('ban', this)">🟩 Bàn Bida</button>
+    <button class="filter-tab" onclick="setFilter('bi', this)">⚪ Bộ Bi</button>
+    <button class="filter-tab" onclick="setFilter('phuKien', this)">🧰 Phụ Kiện</button>
+  </div>
+</div>
+
+<section class="products-section">
+  <h2 class="section-title">Sản Phẩm Nổi Bật</h2>
+  <p class="section-sub">Tất cả sản phẩm đều được kiểm định chất lượng và có bảo hành chính hãng</p>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<section class="features-section" id="features">
+  <h2 class="section-title" style="color:white; text-align:center;">Tại Sao Chọn Minh Hiếu King Stars?</h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🏆</div>
+      <div class="feature-title">Chính Hãng 100%</div>
+      <div class="feature-desc">Tất cả sản phẩm nhập khẩu trực tiếp từ các thương hiệu uy tín thế giới</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🚚</div>
+      <div class="feature-title">Giao Hàng Toàn Quốc</div>
+      <div class="feature-desc">Vận chuyển an toàn, đóng gói cẩn thận, giao tận nơi trong 2-5 ngày</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🛡️</div>
+      <div class="feature-title">Bảo Hành 24 Tháng</div>
+      <div class="feature-desc">Tất cả sản phẩm đều được bảo hành chính hãng, hỗ trợ đổi trả dễ dàng</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💬</div>
+      <div class="feature-title">Tư Vấn Miễn Phí</div>
+      <div class="feature-desc">Đội ngũ chuyên gia sẵn sàng tư vấn chọn cơ phù hợp với trình độ của bạn</div>
+    </div>
+  </div>
+</section>
+
+<footer id="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo">Minh Hiếu <span style="color:white">King Stars</span></span>
+      <p>Chuyên cung cấp cơ bida, phụ kiện và bàn billiard cao cấp. Đối tác tin cậy của hàng nghìn câu lạc bộ và tay cơ trên toàn quốc.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Sản Phẩm</h4>
+      <ul>
+        <li><a href="#">Cây Cơ Bida</a></li>
+        <li><a href="#">Bàn Billiard</a></li>
+        <li><a href="#">Bộ Bi Bida</a></li>
+        <li><a href="#">Phụ Kiện</a></li>
+        <li><a href="#">Bán Sỉ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Liên Hệ</h4>
+      <ul>
+        <li>📍 Võ Văn Vân, Bình Chánh, TP.HCM</li>
+        <li>📞 0909 888 777</li>
+        <li>✉️ contact@minhhieukingstars.vn</li>
+        <li>🕐 8:00 – 21:00 hàng ngày</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Minh Hiếu King Stars. Tất cả quyền được bảo lưu.</p>
+    <p>Made with ❤️ in Vietnam</p>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="detailModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeDetail()">✕</button>
+    <div class="modal-content">
+      <div class="modal-img" id="detailImg"></div>
+      <div class="modal-info">
+        <div class="modal-category" id="detailCategory"></div>
+        <h2 class="modal-title" id="detailTitle"></h2>
+        <div class="modal-stars" id="detailStars"></div>
+        <div class="modal-price" id="detailPrice"></div>
+        <div class="modal-price-old" id="detailPriceOld"></div>
+        <p class="modal-desc" id="detailDesc"></p>
+        <div class="modal-specs" id="detailSpecs"></div>
+        <div class="qty-control">
+          <label>Số lượng:</label>
+          <div class="qty-btns">
+            <button class="qty-btn" onclick="changeQty(-1)">−</button>
+            <span class="qty-num" id="detailQty">1</span>
+            <button class="qty-btn" onclick="changeQty(1)">+</button>
+          </div>
+        </div>
+        <button class="btn-order" onclick="openOrderFromDetail()">🛒 Đặt Hàng Ngay</button>
+        <button class="btn-to-cart" onclick="addToCartFromDetail()">+ Thêm Vào Giỏ</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="orderModal">
+  <div class="order-modal">
+    <button class="modal-close" onclick="closeOrder()">✕</button>
+    <h2>🛒 Đặt Hàng</h2>
+    <p>Điền thông tin để chúng tôi liên hệ xác nhận đơn hàng của bạn</p>
+    <div class="order-summary-mini" id="orderSummary"></div>
+    <div class="form-group"><label>Họ & Tên *</label><input type="text" id="orderName" placeholder="Nguyễn Văn A"></div>
+    <div class="form-group"><label>Số Điện Thoại *</label><input type="tel" id="orderPhone" placeholder="0909 xxx xxx"></div>
+    <div class="form-group"><label>Địa Chỉ Giao Hàng *</label><input type="text" id="orderAddress" placeholder="Số nhà, đường..."></div>
+    <div class="form-group"><label>Ghi Chú</label><textarea id="orderNote" placeholder="Ghi chú thêm..."></textarea></div>
+    <div class="form-group">
+      <label>Phương Thức Thanh Toán</label>
+      <div class="payment-methods">
+        <div class="payment-method active" onclick="selectPayment(this, 'cod')"><span class="icon">💵</span>COD</div>
+        <div class="payment-method" onclick="selectPayment(this, 'bank')"><span class="icon">🏦</span>Chuyển Khoản</div>
+        <div class="payment-method" onclick="selectPayment(this, 'momo')"><span class="icon">📱</span>MoMo</div>
+        <div class="payment-method" onclick="selectPayment(this, 'vnpay')"><span class="icon">💳</span>VNPay</div>
+      </div>
+    </div>
+    <button class="btn-confirm" onclick="confirmOrder()">✅ Xác Nhận Đặt Hàng</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="cartModal">
+  <div class="cart-modal">
+    <div class="cart-header">
+      <h2>🛒 Giỏ Hàng</h2>
+      <button class="modal-close" onclick="closeCart()" style="position:static;background:#f0f0f0;">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter"></div>
+  </div>
+</div>
+
+<div class="success-overlay" id="successOverlay">
+  <div class="success-box">
+    <div class="success-icon">🎉</div>
+    <h2>Đặt Hàng Thành Công!</h2>
+    <p>Cảm ơn bạn đã tin tưởng Minh Hiếu King Stars.</p>
+    <div class="order-code" id="orderCode"></div>
+    <button class="btn-primary" onclick="closeSuccess()" style="border:none;width:100%;">Tiếp Tục Mua Sắm</button>
+  </div>
+</div>
+
+<div class="toast" id="toast">✅ <span id="toastMsg"></span></div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

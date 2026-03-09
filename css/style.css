@@ -1,0 +1,179 @@
+:root {
+  --green: #1a4a2e;
+  --green-mid: #2d7a4f;
+  --gold: #c9a84c;
+  --gold-light: #e8c96a;
+  --cream: #f5f0e8;
+  --dark: #0d1f15;
+  --text: #2a2a2a;
+  --text-light: #666;
+  --white: #fff;
+  --red: #c0392b;
+  --shadow: 0 8px 40px rgba(0,0,0,0.18);
+  --radius: 14px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+
+/* NAVIGATION */
+nav {
+  background: var(--dark);
+  padding: 0 5%;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 70px; position: sticky; top: 0; z-index: 999;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+}
+.logo { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1.4rem; letter-spacing: 1px; font-weight: 900; }
+.logo span { color: var(--white); font-weight: 400; }
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a { color: #ccc; text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+.nav-links a:hover { color: var(--gold); }
+.nav-right { display: flex; align-items: center; gap: 16px; }
+
+.cart-btn {
+  background: var(--gold); color: var(--dark); border: none;
+  padding: 8px 18px; border-radius: 30px; font-weight: 600; cursor: pointer;
+  font-size: 0.9rem; display: flex; align-items: center; gap: 6px; transition: background 0.2s;
+}
+.cart-btn:hover { background: var(--gold-light); }
+.cart-count {
+  background: var(--red); color: #fff;
+  border-radius: 50%; width: 20px; height: 20px;
+  display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700;
+}
+
+/* HERO SECTION */
+.hero {
+  background: linear-gradient(135deg, var(--dark) 0%, var(--green) 60%, #1a3a25 100%);
+  min-height: 560px; display: flex; align-items: center;
+  padding: 60px 8%; position: relative; overflow: hidden;
+}
+.hero-content { max-width: 580px; z-index: 1; }
+.hero-badge { background: var(--gold); color: var(--dark); font-size: 0.75rem; font-weight: 700; padding: 4px 14px; border-radius: 20px; display: inline-block; margin-bottom: 20px; letter-spacing: 1.5px; text-transform: uppercase; }
+.hero h1 { font-family: 'Playfair Display', serif; color: var(--white); font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.1; margin-bottom: 20px; }
+.hero h1 em { color: var(--gold); font-style: normal; }
+.hero p { color: #adc9bb; font-size: 1.05rem; line-height: 1.7; margin-bottom: 36px; }
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+.btn-primary { background: var(--gold); color: var(--dark); padding: 14px 32px; border-radius: 40px; font-weight: 700; cursor: pointer; border: none; font-size: 1rem; transition: all 0.2s; text-decoration: none; display: inline-block; }
+.btn-outline { background: transparent; color: var(--white); padding: 14px 32px; border-radius: 40px; font-weight: 600; cursor: pointer; border: 2px solid rgba(255,255,255,0.3); font-size: 1rem; transition: all 0.2s; }
+
+/* SEARCH & FILTER */
+.search-section { background: var(--white); padding: 28px 8%; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+.search-box { flex: 1; min-width: 220px; display: flex; align-items: center; background: var(--cream); border-radius: 30px; padding: 10px 20px; gap: 10px; }
+.search-box input { border: none; background: transparent; outline: none; font-size: 0.95rem; width: 100%; }
+.filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.filter-tab { padding: 8px 18px; border-radius: 20px; border: 2px solid #e0e0e0; background: transparent; cursor: pointer; font-size: 0.85rem; font-weight: 500; transition: all 0.2s; }
+.filter-tab.active, .filter-tab:hover { background: var(--green); color: var(--white); border-color: var(--green); }
+
+/* PRODUCT GRID - Đã tối ưu hiển thị ảnh */
+.products-section { padding: 60px 8%; }
+.section-title { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--dark); margin-bottom: 8px; }
+.section-sub { color: var(--text-light); margin-bottom: 36px; }
+.products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 28px; }
+
+.product-card { background: var(--white); border-radius: var(--radius); overflow: hidden; box-shadow: 0 2px 16px rgba(0,0,0,0.07); transition: all 0.3s; cursor: pointer; position: relative; }
+
+/* Khung ảnh danh sách */
+.product-img { 
+  width: 100%; 
+  height: 220px; 
+  background: #fff; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  position: relative; 
+  padding: 15px;
+  overflow: hidden;
+  border-bottom: 1px solid #f0f0f0;
+}
+.product-img img { 
+  max-width: 100%; 
+  max-height: 100%; 
+  object-fit: contain; 
+  transition: transform 0.4s ease; 
+}
+.product-card:hover .product-img img { transform: scale(1.1); }
+
+.product-badge { position: absolute; top: 12px; left: 12px; background: var(--red); color: white; font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 12px; z-index: 2; }
+.product-info { padding: 18px 20px 20px; }
+.product-category { font-size: 0.75rem; color: var(--green-mid); font-weight: 600; text-transform: uppercase; margin-bottom: 6px; }
+.product-name { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+.product-price { font-size: 1.15rem; font-weight: 700; color: var(--green); }
+.product-price-old { font-size: 0.85rem; color: #999; text-decoration: line-through; margin-left: 8px; }
+.product-stars { color: var(--gold); font-size: 0.8rem; margin-bottom: 14px; }
+.product-actions { display: flex; gap: 8px; }
+.btn-add-cart { flex: 1; background: var(--green); color: white; border: none; padding: 10px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+.btn-detail { background: var(--cream); color: var(--green); border: 2px solid var(--green); padding: 10px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+
+/* MODAL CHI TIẾT - Đã sửa lỗi mất nửa hình */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 1000; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(4px); }
+.modal-overlay.open { display: flex; }
+.modal { background: white; border-radius: 20px; max-width: 850px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; }
+.modal-content { display: grid; grid-template-columns: 1.2fr 1fr; }
+
+/* Khung ảnh trong Modal */
+.modal-img { 
+  background: #fff; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  min-height: 400px; 
+  padding: 30px;
+  border-right: 1px solid #f0f0f0;
+}
+.modal-img img { 
+  max-width: 100%; 
+  max-height: 380px; 
+  object-fit: contain; 
+}
+
+.modal-info { padding: 36px 30px; }
+.modal-close { position: absolute; top: 16px; right: 16px; background: #f0f0f0; border: none; border-radius: 50%; width: 36px; height: 36px; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 10; }
+.modal-specs { background: var(--cream); border-radius: 10px; padding: 14px 18px; margin-bottom: 20px; }
+.spec-row { display: flex; justify-content: space-between; font-size: 0.85rem; padding: 6px 0; border-bottom: 1px solid #e8e8e8; }
+.qty-control { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+.qty-btns { display: flex; align-items: center; gap: 10px; }
+.qty-btn { width: 36px; height: 36px; border-radius: 8px; border: 2px solid var(--green); background: transparent; cursor: pointer; font-weight: bold; }
+.btn-order { width: 100%; background: var(--gold); color: var(--dark); border: none; padding: 14px; border-radius: 10px; font-weight: 700; cursor: pointer; margin-bottom: 10px; }
+.btn-to-cart { width: 100%; background: var(--green); color: white; border: none; padding: 12px; border-radius: 10px; cursor: pointer; }
+
+/* FEATURES */
+.features-section { background: var(--dark); padding: 60px 8%; }
+.features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; margin-top: 36px; }
+.feature-card { text-align: center; padding: 28px 20px; }
+.feature-icon { font-size: 2.5rem; margin-bottom: 14px; }
+.feature-title { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1.1rem; margin-bottom: 8px; }
+.feature-desc { color: #88a898; font-size: 0.88rem; line-height: 1.6; }
+
+/* FOOTER */
+footer { background: #07110d; padding: 50px 8% 28px; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-bottom: 36px; }
+.footer-brand p { color: #557868; font-size: 0.88rem; line-height: 1.7; }
+.footer-col h4 { color: var(--gold); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; margin-bottom: 16px; }
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 8px; color: #557868; font-size: 0.88rem; }
+.footer-col ul li a { color: #557868; text-decoration: none; }
+.footer-bottom { border-top: 1px solid #1a2d22; padding-top: 20px; display: flex; justify-content: space-between; color: #334d3c; font-size: 0.82rem; }
+
+/* TOAST & OTHERS */
+.toast { position: fixed; bottom: 30px; right: 30px; background: var(--green); color: white; padding: 14px 22px; border-radius: 12px; transform: translateY(100px); opacity: 0; transition: all 0.4s; z-index: 3000; }
+.toast.show { transform: translateY(0); opacity: 1; }
+
+.order-modal, .cart-modal { background: white; border-radius: 20px; max-width: 560px; width: 100%; padding: 36px; position: relative; }
+.order-summary-mini { background: var(--cream); border-radius: 10px; padding: 14px 18px; margin-bottom: 20px; }
+.payment-methods { display: flex; gap: 10px; flex-wrap: wrap; }
+.payment-method { flex: 1; min-width: 100px; padding: 10px; border: 2px solid #e8e8e8; border-radius: 10px; text-align: center; cursor: pointer; }
+.payment-method.active { border-color: var(--green); background: rgba(26,74,46,0.06); }
+.success-box { background: white; border-radius: 20px; padding: 50px 40px; text-align: center; max-width: 380px; width: 90%; }
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) { 
+  .modal-content { grid-template-columns: 1fr; } 
+  .modal-img { min-height: 250px; border-right: none; border-bottom: 1px solid #eee; }
+  .nav-links { display: none; } 
+  .footer-grid { grid-template-columns: 1fr; } 
+  .hero { padding: 40px 5%; text-align: center; }
+  .hero-btns { justify-content: center; }
+}
